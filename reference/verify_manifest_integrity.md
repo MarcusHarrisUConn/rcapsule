@@ -49,7 +49,7 @@ m <- create_capsule_manifest(tmp, key = "secret")
 verify_manifest_integrity(m, key = "secret")
 #> 
 #> ── rcapsule Manifest Integrity: VALID ──────────────────────────────────────────
-#> • Content digest: OK (25f9722f2b87)
+#> • Content digest: OK (93c74ff14b88)
 #> • Signed: TRUE | Signature check: TRUE
 unlink(tmp, recursive = TRUE)
 ```

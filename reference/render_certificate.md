@@ -57,8 +57,8 @@ v <- verify_capsule(m, path = tmp)
 cert <- render_certificate(v, output = file.path(tmp, "certificate"))
 cert$files
 #>                                                      markdown 
-#>   "/tmp/RtmpThAhiB/rcapsule_cert_19a96d8b495d/certificate.md" 
+#>   "/tmp/RtmpEpBtzG/rcapsule_cert_1a7864d87030/certificate.md" 
 #>                                                          html 
-#> "/tmp/RtmpThAhiB/rcapsule_cert_19a96d8b495d/certificate.html" 
+#> "/tmp/RtmpEpBtzG/rcapsule_cert_1a7864d87030/certificate.html" 
 unlink(tmp, recursive = TRUE)
 ```

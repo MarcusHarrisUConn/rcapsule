@@ -5,6 +5,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Software Supply Chain (SBOM), Drift Diagnostics, and HPC/Audit Handoffs • rcapsule</title>
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" sizes="any" href="../favicon.ico">
+<link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Source_Sans_Pro-0.5.0/font.css" rel="stylesheet">
@@ -21,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">rcapsule</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,8 +72,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>Software Supply Chain (SBOM), Drift Diagnostics, and HPC/Audit Handoffs</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Software Supply Chain (SBOM), Drift Diagnostics, and HPC/Audit Handoffs</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/MarcusHarrisUConn/rcapsule/blob/main/vignettes/sbom-and-supply-chain.Rmd" class="external-link"><code>vignettes/sbom-and-supply-chain.Rmd</code></a></small>
@@ -167,11 +171,11 @@ remotes.</p>
 <span><span class="va">sbom</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/export_sbom.html">export_sbom</a></span><span class="op">(</span><span class="va">proj</span>, manifest <span class="op">=</span> <span class="va">manifest</span>, output <span class="op">=</span> <span class="va">sbom_path</span><span class="op">)</span></span>
 <span><span class="va">sbom</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">rcapsule CycloneDX 1.5 SBOM: rcapsule_sbom_vig_1e383e65acb7</span> <span style="color: #00BBBB;">─────────────────</span></span></span>
-<span><span class="co">#&gt; • Serial number: <span style="color: #0000BB;">"urn:uuid:66bea8cc-b2d5-4023-a647-256d134e6c58"</span></span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">rcapsule CycloneDX 1.5 SBOM: rcapsule_sbom_vig_1f086d56944e</span> <span style="color: #00BBBB;">─────────────────</span></span></span>
+<span><span class="co">#&gt; • Serial number: <span style="color: #0000BB;">"urn:uuid:43ffe3fb-aabd-4139-a135-3ef4aa704085"</span></span></span>
 <span><span class="co">#&gt; • Total components: <span style="color: #0000BB;">38</span> (R=5, apt=25, PyPI=2, toolchains=6)</span></span>
 <span><span class="co">#&gt; • Dependencies graph entries: <span style="color: #0000BB;">4</span></span></span>
-<span><span class="co">#&gt; • Output file: /tmp/Rtmp5XRIRh/rcapsule_sbom_vig_1e383e65acb7/sbom.cdx.json</span></span></code></pre>
+<span><span class="co">#&gt; • Output file: /tmp/RtmppQIYYH/rcapsule_sbom_vig_1f086d56944e/sbom.cdx.json</span></span></code></pre>
 <p>Every component carries a standardized Package URL
 (<code>purl</code>) spanning CRAN, GitHub, Bioconductor, Debian
 <code>apt</code>, PyPI, and scientific toolchains, and the root
@@ -288,14 +292,14 @@ plain-list-convertible handoff contract:</p>
 <span><span class="op">)</span></span>
 <span><span class="va">hpc_spec</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">rcapsule Apptainer Spec Descriptor: rcapsule_sbom_vig_1e383e65acb7</span> <span style="color: #00BBBB;">──────────</span></span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">rcapsule Apptainer Spec Descriptor: rcapsule_sbom_vig_1f086d56944e</span> <span style="color: #00BBBB;">──────────</span></span></span>
 <span><span class="co">#&gt; • Base image: <span style="color: #0000BB;">"rocker/r-ver:4.4.2"</span> (Bootstrap: docker)</span></span>
 <span><span class="co">#&gt; • Project type: <span style="color: #0000BB;">"quarto"</span> | R: <span style="color: #0000BB;">"4.4.2"</span> | Workdir: <span style="color: #0000BB;">/capsule</span></span></span>
 <span><span class="co">#&gt; • Entrypoint: <span style="color: #0000BB;">"manuscript.qmd"</span></span></span>
 <span><span class="co">#&gt; • Dependencies: 5 R pkg(s), 25 apt pkg(s), 2 Python pkg(s)</span></span>
 <span><span class="co">#&gt; • Toolchains: cmdstan, cpp, latex, python, quarto</span></span>
 <span><span class="co">#&gt; • HPC bind paths: /scratch, /work, /projects</span></span>
-<span><span class="co">#&gt; • Recipe SHA-256: <span style="color: #0000BB;">"18e0cc9034ec3876"</span>...</span></span>
+<span><span class="co">#&gt; • Recipe SHA-256: <span style="color: #0000BB;">"312022b73c806322"</span>...</span></span>
 <span><span class="va">plain_spec</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">as.list</a></span><span class="op">(</span><span class="va">hpc_spec</span><span class="op">)</span></span>
 <span><span class="va">plain_spec</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"schema_version"</span>, <span class="st">"base_image"</span>, <span class="st">"toolchains"</span>, <span class="st">"bind_paths"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; $schema_version</span></span>
@@ -344,8 +348,8 @@ leakage of host credentials (<code>AWS_*</code>,
 <span><span class="va">audit</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">rcapsule Isolated Script Audit: PASSED</span> <span style="color: #00BBBB;">──────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; • Script: <span style="color: #0000BB;">external_check_1e383c1389ec.R</span> (SHA-256: 3a7f75bd059c...)</span></span>
-<span><span class="co">#&gt; • Exit status: <span style="color: #0000BB;">0</span> | Duration: 0.127s | Scrubbed env vars: 41</span></span>
+<span><span class="co">#&gt; • Script: <span style="color: #0000BB;">external_check_1f085ac789e5.R</span> (SHA-256: 3a7f75bd059c...)</span></span>
+<span><span class="co">#&gt; • Exit status: <span style="color: #0000BB;">0</span> | Duration: 0.188s | Scrubbed env vars: 41</span></span>
 <span><span class="co">#&gt; • Created/modified artifacts: <span style="color: #0000BB;">1</span></span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── <span style="font-weight: bold;">Expected Output Checks</span> ──</span></span>

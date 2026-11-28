@@ -117,9 +117,9 @@ exp <- export_capsule_bundle(tmp, output = zip_out, manifest = m, verification =
 exp
 #> 
 #> ── rcapsule Exported Supplement Bundle (zip) ───────────────────────────────────
-#> • Destination: /tmp/RtmpThAhiB/rcapsule_export_19a97b5638c7_supplement.zip
-#> • Capsule ID: "cap_378ff7ae2563"
+#> • Destination: /tmp/RtmpEpBtzG/rcapsule_export_1a78158d21ca_supplement.zip
+#> • Capsule ID: "cap_39a5501d8025"
 #> • Files bundled: 9 (7.5 KiB)
-#> • Archive SHA-256: "2aac30e496ce"
+#> • Archive SHA-256: "be8421b410be"
 unlink(c(tmp, zip_out), recursive = TRUE)
 ```

@@ -122,6 +122,21 @@ export_capsule_bundle(
   and [SECURITY.md](https://marcusharrisphd.com/rcapsule/SECURITY.md)
   for architecture and red-team security details.
 
+## Quantitative Research Suite
+
+`rcapsule` is part of an integrated six-package open-source R suite for
+end-to-end quantitative, statistical, and computational research
+workflows:
+
+| Package | Focus |
+|:---|:---|
+| [`specshiny`](https://marcusharrisphd.com/specshiny/) | Declarative YAML-to-Shiny application compiler and verifiable bundle engine |
+| [`airgapllm`](https://marcusharrisphd.com/airgapllm/) | Air-gapped local LLM workflows with HIPAA/IRB PII redaction and audit trails |
+| [`llmmetric`](https://marcusharrisphd.com/llmmetric/) | Validated LLM measurement, inter-rater reliability, and PPI inference |
+| [`statci`](https://marcusharrisphd.com/statci/) | Statistical verification, calibration, and manuscript auditing |
+| [`slurmpilot`](https://marcusharrisphd.com/slurmpilot/) | Resilient Slurm HPC job orchestration, array recovery, and profiling |
+| [**`rcapsule`**](https://marcusharrisphd.com/rcapsule/) | Reproducibility capsules, multi-target containerization, CycloneDX SBOMs, and verification |
+
 ## License
 
 MIT © 2026 Marcus Harris
