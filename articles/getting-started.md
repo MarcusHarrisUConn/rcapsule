@@ -92,8 +92,8 @@ packages, OS system dependencies, and scientific toolchains:
 sc <- scan_project(proj_dir)
 sc
 #> 
-#> ── rcapsule Project Scan: rcapsule_vignette_study_1ddd74cf4717 ─────────────────
-#> • Path: /tmp/RtmpIOEvHv/rcapsule_vignette_study_1ddd74cf4717
+#> ── rcapsule Project Scan: rcapsule_vignette_study_1dc92e0c82ac ─────────────────
+#> • Path: /tmp/RtmpsHrT7z/rcapsule_vignette_study_1dc92e0c82ac
 #> • Project type: "analysis" (roles: analysis)
 #> • R version: "4.6.2" | renv.lock: FALSE | DESCRIPTION: FALSE
 #> • Entrypoint: "run.R"
@@ -158,19 +158,19 @@ manifest <- create_capsule_manifest(
 
 manifest
 #> 
-#> ── rcapsule Provenance Manifest (cap_aa04d31e09f0) ─────────────────────────────
-#> • Schema: "1.0.0" | Created: "2026-11-28T20:09:37Z"
-#> • Project: "rcapsule_vignette_study_1ddd74cf4717" (analysis) | Entrypoint:
+#> ── rcapsule Provenance Manifest (cap_81554027d13d) ─────────────────────────────
+#> • Schema: "1.0.0" | Created: "2026-11-28T20:38:28Z"
+#> • Project: "rcapsule_vignette_study_1dc92e0c82ac" (analysis) | Entrypoint:
 #> "run.R"
 #> • Git: not a git repository
 #> • Environment: R 4.6.2 | Digest: "528f6e0170b4"
 #> • RNG: seed=2026 | kind=Mersenne-Twister/Inversion/Rejection
 #> • Artifacts: 1 inputs, 1 scripts, 2 containers, 2 outputs
-#> • Integrity: digest="53aab0999113" | signed=TRUE
+#> • Integrity: digest="b4e7b0d548db" | signed=TRUE
 verify_manifest_integrity(file.path(proj_dir, "capsule.json"), key = signing_key)
 #> 
 #> ── rcapsule Manifest Integrity: VALID ──────────────────────────────────────────
-#> • Content digest: OK (53aab0999113)
+#> • Content digest: OK (b4e7b0d548db)
 #> • Signed: TRUE | Signature check: TRUE
 ```
 
@@ -186,9 +186,9 @@ tampered$artifacts$outputs[[1]]$sha256 <- paste(rep("0", 64), collapse = "")
 verify_manifest_integrity(tampered, key = signing_key)
 #> 
 #> ── rcapsule Manifest Integrity: INVALID ────────────────────────────────────────
-#> • Content digest: MISMATCH (0c906eb7a3ca)
+#> • Content digest: MISMATCH (9510a72e4c5d)
 #> • Signed: TRUE | Signature check: FALSE
-#> ✖ Content digest mismatch (manifest was modified): recorded=53aab0999113, computed=0c906eb7a3ca
+#> ✖ Content digest mismatch (manifest was modified): recorded=b4e7b0d548db, computed=9510a72e4c5d
 #> ✖ HMAC-SHA256 signature verification failed (invalid key or tampered manifest).
 ```
 
@@ -212,8 +212,8 @@ audit_exact <- verify_capsule(
 audit_exact
 #> 
 #> ── rcapsule Verification Audit: VERIFIED (EXACT SHA-256) ───────────────────────
-#> • Capsule: "cap_aa04d31e09f0" (rcapsule_vignette_study_1ddd74cf4717)
-#> • Runner: "sandbox" | Entrypoint: "run.R" | Exit: 0 (0.213s)
+#> • Capsule: "cap_81554027d13d" (rcapsule_vignette_study_1dc92e0c82ac)
+#> • Runner: "sandbox" | Entrypoint: "run.R" | Exit: 0 (0.21s)
 #> • Manifest integrity: VALID
 #> • Inputs verified: 1/1
 #> • Scripts verified: 1/1
@@ -242,8 +242,8 @@ audit_tol <- verify_capsule(
 audit_tol
 #> 
 #> ── rcapsule Verification Audit: VERIFIED (WITHIN TOLERANCE) ────────────────────
-#> • Capsule: "cap_aa04d31e09f0" (rcapsule_vignette_study_1ddd74cf4717)
-#> • Runner: "sandbox" | Entrypoint: "run.R" | Exit: 0 (0.215s)
+#> • Capsule: "cap_81554027d13d" (rcapsule_vignette_study_1dc92e0c82ac)
+#> • Runner: "sandbox" | Entrypoint: "run.R" | Exit: 0 (0.213s)
 #> • Manifest integrity: VALID
 #> • Inputs verified: 1/1
 #> • Scripts verified: 1/1
@@ -273,24 +273,24 @@ cert
 #> 
 #> ── rcapsule Verification Certificate ───────────────────────────────────────────
 #> • Title: "Reproducibility Verification Certificate:
-#> rcapsule_vignette_study_1ddd74cf4717"
+#> rcapsule_vignette_study_1dc92e0c82ac"
 #> • Verdict: "VERIFIED (EXACT)"
-#> • Markdown: 1959 chars
-#> • HTML: 8893 chars
+#> • Markdown: 1958 chars
+#> • HTML: 8892 chars
 #> • Files:
-#> /tmp/RtmpIOEvHv/rcapsule_vignette_study_1ddd74cf4717/reproducibility_certificate.md,
-#> /tmp/RtmpIOEvHv/rcapsule_vignette_study_1ddd74cf4717/reproducibility_certificate.html
+#> /tmp/RtmpsHrT7z/rcapsule_vignette_study_1dc92e0c82ac/reproducibility_certificate.md,
+#> /tmp/RtmpsHrT7z/rcapsule_vignette_study_1dc92e0c82ac/reproducibility_certificate.html
 cat(substr(cert$markdown, 1, 900), "...\n")
-#> # Reproducibility Verification Certificate: rcapsule_vignette_study_1ddd74cf4717
+#> # Reproducibility Verification Certificate: rcapsule_vignette_study_1dc92e0c82ac
 #> 
 #> > **Verification Verdict:** **VERIFIED (EXACT)**  
-#> > **Capsule ID:** `cap_aa04d31e09f0` | **Verified At:** `2026-11-28T20:09:38Z` | **Runner:** `sandbox` (0.213s)
+#> > **Capsule ID:** `cap_81554027d13d` | **Verified At:** `2026-11-28T20:38:28Z` | **Runner:** `sandbox` (0.21s)
 #> 
 #> ## 1. Provenance & Environment Summary
 #> 
 #> | Field | Recorded Value |
 #> | :--- | :--- |
-#> | Project | `rcapsule_vignette_study_1ddd74cf4717` (`analysis`) |
+#> | Project | `rcapsule_vignette_study_1dc92e0c82ac` (`analysis`) |
 #> | Entrypoint | `run.R` |
 #> | Git Revision | Not a Git repository |
 #> | Manifest R Version | `4.6.2` |
@@ -303,5 +303,5 @@ cat(substr(cert$markdown, 1, 900), "...\n")
 #> | Unexpected Extra Artifacts | 0 file(s) |
 #> | Execution Exit Status | `0` |
 #> 
-#>  ...
+#> # ...
 ```

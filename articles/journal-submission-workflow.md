@@ -119,10 +119,10 @@ bundle <- build_capsule(
 
 bundle
 #> 
-#> ── rcapsule Bundle: rcapsule_journal_study_1e501e7d264f ────────────────────────
+#> ── rcapsule Bundle: rcapsule_journal_study_1e3cfd8ace6 ─────────────────────────
 #> • Project type: "analysis" | Targets: dockerfile, compose, apptainer
 #> • Lint status: dockerfile=PASS, compose=PASS, apptainer=PASS
-#> • Manifest ID: "cap_9b7b59640c93" (signed=TRUE)
+#> • Manifest ID: "cap_13cca1eb4ed5" (signed=TRUE)
 #> • Verification: "verified_exact"
 #> • Certificate: rendered
 ```
@@ -177,8 +177,8 @@ diff_report <- diff_capsules(
 diff_report
 #> 
 #> ── rcapsule Manifest Diff: OUTPUTS EQUIVALENT (DRIFT DETECTED) ─────────────────
-#> • Baseline (A): "Author (Laptop)" (cap_9b7b59640c93)
-#> • Comparison (B): "Reviewer (Linux HPC)" (cap_318c254a0bde)
+#> • Baseline (A): "Author (Laptop)" (cap_13cca1eb4ed5)
+#> • Comparison (B): "Reviewer (Linux HPC)" (cap_9cfd5227bccd)
 #> • Environment drift: TRUE (R: 4.6.2 -> 4.6.2; platform: x86_64-pc-linux-gnu ->
 #> x86_64-pc-linux-gnu)
 #> • RNG drift: seed=2026 -> 2026
@@ -255,10 +255,10 @@ exported <- export_capsule_bundle(
 exported
 #> 
 #> ── rcapsule Exported Supplement Bundle (zip) ───────────────────────────────────
-#> • Destination: /tmp/RtmpypWWsJ/clinical_trial_supplement.zip
-#> • Capsule ID: "cap_9b7b59640c93"
+#> • Destination: /tmp/RtmpW6feTD/clinical_trial_supplement.zip
+#> • Capsule ID: "cap_13cca1eb4ed5"
 #> • Files bundled: 11 (9.7 KiB)
-#> • Archive SHA-256: "699f387b7ade"
+#> • Archive SHA-256: "4adaf66f8b17"
 exported$files
 #>  [1] "analysis.R"               "Apptainer.def"           
 #>  [3] "capsule_certificate.html" "capsule_certificate.md"  

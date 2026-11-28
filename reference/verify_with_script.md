@@ -117,8 +117,8 @@ res <- verify_with_script(
 res
 #> 
 #> ── rcapsule Isolated Script Audit: PASSED ──────────────────────────────────────
-#> • Script: audit_1a78e9f8f0.R (SHA-256: e292fbf19c2c...)
-#> • Exit status: 0 | Duration: 0.198s | Scrubbed env vars: 41
+#> • Script: audit_1a631de9517a.R (SHA-256: e292fbf19c2c...)
+#> • Exit status: 0 | Duration: 0.195s | Scrubbed env vars: 41
 #> • Created/modified artifacts: 1
 #> 
 #> ── Expected Output Checks ──

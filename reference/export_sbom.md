@@ -89,8 +89,8 @@ writeLines(c("library(jsonlite)", "library(stats)", "x <- 1:5"), file.path(tmp, 
 sbom <- export_sbom(tmp)
 sbom
 #> 
-#> ── rcapsule CycloneDX 1.5 SBOM: rcapsule_sbom_1a782bc6fda ──────────────────────
-#> • Serial number: "urn:uuid:78ac9cdb-8606-475d-bd58-9a672dcead8f"
+#> ── rcapsule CycloneDX 1.5 SBOM: rcapsule_sbom_1a634c1a7627 ─────────────────────
+#> • Serial number: "urn:uuid:95ea8de3-383f-4104-a45e-829be28edb76"
 #> • Total components: 2 (R=1, apt=0, PyPI=0, toolchains=1)
 #> • Dependencies graph entries: 1
 #> • Output file: <in memory>
