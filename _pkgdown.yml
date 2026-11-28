@@ -23,7 +23,7 @@ navbar:
           href: rcapsule-guide.pdf
 
 home:
-  title: "rcapsule: Reproducibility Capsules & Multi-Target Containerization for R"
+  title: "rcapsule: Reproducibility Capsules & Multi-Target Containerization"
   description: >
     Compile any R project, Quarto manuscript, targets pipeline, or Shiny app
     into lean Docker/Apptainer containers with cryptographic reproducibility

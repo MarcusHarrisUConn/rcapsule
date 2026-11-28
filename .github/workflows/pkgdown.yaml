@@ -29,14 +29,16 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::pkgdown, local::.
+          extra-packages: any::pkgdown, any::rmarkdown, any::tinytex, local::.
           needs: website
 
       - name: Build pkgdown site and standalone PDFs
         run: |
           pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
-          system2("R", c("CMD", "Rd2pdf", "--force", "--no-preview", "-o", "docs/rcapsule-manual.pdf", "."))
+          status <- system2("R", c("CMD", "Rd2pdf", "--force", "--no-preview", "-o", "docs/rcapsule-manual.pdf", "."))
+          if (!identical(status, 0L) || !file.exists("docs/rcapsule-manual.pdf")) stop("Failed to build docs/rcapsule-manual.pdf")
           rmarkdown::render("inst/guides/rcapsule-guide.Rmd", output_format = "pdf_document", output_file = "rcapsule-guide.pdf", output_dir = "docs", intermediates_dir = tempdir())
+          if (!file.exists("docs/rcapsule-guide.pdf")) stop("Failed to build docs/rcapsule-guide.pdf")
         shell: Rscript {0}
 
       - name: Deploy to GitHub pages

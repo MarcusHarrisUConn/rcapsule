@@ -1,3 +1,11 @@
+# rcapsule 0.6.0
+
+## Ecosystem Polish, Hex Logo & CRAN Finalization
+
+- Added bespoke package hex logo (`man/figures/logo.png`), live `R-CMD-check`, `pkgdown`, and `License: MIT` badges, and cross-package Quantitative Research Suite links in `README.md`.
+- Polished CRAN metadata in `DESCRIPTION`, `inst/CITATION`, `_pkgdown.yml`, and package documentation (removing redundant `"for R"` from the package title) and verified all package URLs via `urlchecker::url_check()`.
+- Hardened `.github/workflows/pkgdown.yaml` by adding explicit `any::rmarkdown` and `any::tinytex` dependencies and fail-fast exit-status and `file.exists()` assertions for both standalone PDF builds (`rcapsule-manual.pdf` and `rcapsule-guide.pdf`).
+
 # rcapsule 0.5.1
 
 ## Cross-Platform Windows & Linux CI Hardening

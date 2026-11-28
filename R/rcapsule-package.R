@@ -1,4 +1,4 @@
-#' rcapsule: Reproducibility Capsules and Multi-Target Containerization for R
+#' rcapsule: Reproducibility Capsules and Multi-Target Containerization
 #'
 #' Full-stack computational reproducibility compiler and verifier for R
 #' analysis repositories, Quarto manuscripts, R Markdown reports, R packages,

@@ -4,7 +4,7 @@
 \name{rcapsule-package}
 \alias{rcapsule}
 \alias{rcapsule-package}
-\title{rcapsule: Reproducibility Capsules and Multi-Target Containerization for R}
+\title{rcapsule: Reproducibility Capsules and Multi-Target Containerization}
 \description{
 Full-stack computational reproducibility compiler and verifier for R
 analysis repositories, Quarto manuscripts, R Markdown reports, R packages,

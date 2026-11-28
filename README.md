@@ -1,4 +1,10 @@
-# rcapsule
+# rcapsule <a href="https://marcusharrisphd.com/rcapsule/"><img src="man/figures/logo.png" align="right" height="139" alt="rcapsule hex logo" /></a>
+
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/MarcusHarrisUConn/rcapsule/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/MarcusHarrisUConn/rcapsule/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://github.com/MarcusHarrisUConn/rcapsule/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/MarcusHarrisUConn/rcapsule/actions/workflows/pkgdown.yaml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-264653.svg)](https://marcusharrisphd.com/rcapsule/LICENSE-text.html)
+<!-- badges: end -->
 
 > Compile any R project, Quarto manuscript, `targets` pipeline, or Shiny app into lean Docker/Apptainer containers with cryptographic reproducibility verification.
 
@@ -77,6 +83,19 @@ export_capsule_bundle(
 - `vignette("troubleshooting-reproducibility", package = "rcapsule")`: Monte Carlo `atol`/`rtol` tolerances, `.Rprofile` traps, `targets` pipelines, and Apple Silicon vs. `amd64` builds.
 - `vignette("sbom-and-supply-chain", package = "rcapsule")`: CycloneDX 1.5 SBOMs, automated `diagnose_reproducibility()`, HPC `as_apptainer_spec()`, and isolated `verify_with_script()` audits.
 - See [ARCHITECTURE.md](ARCHITECTURE.md) and [SECURITY.md](SECURITY.md) for architecture and red-team security details.
+
+## Quantitative Research Suite
+
+`rcapsule` is part of an integrated six-package open-source R suite for end-to-end quantitative, statistical, and computational research workflows:
+
+| Package | Focus |
+| :--- | :--- |
+| [`specshiny`](https://marcusharrisphd.com/specshiny/) | Declarative YAML-to-Shiny application compiler and verifiable bundle engine |
+| [`airgapllm`](https://marcusharrisphd.com/airgapllm/) | Air-gapped local LLM workflows with HIPAA/IRB PII redaction and audit trails |
+| [`llmmetric`](https://marcusharrisphd.com/llmmetric/) | Validated LLM measurement, inter-rater reliability, and PPI inference |
+| [`statci`](https://marcusharrisphd.com/statci/) | Statistical verification, calibration, and manuscript auditing |
+| [`slurmpilot`](https://marcusharrisphd.com/slurmpilot/) | Resilient Slurm HPC job orchestration, array recovery, and profiling |
+| [**`rcapsule`**](https://marcusharrisphd.com/rcapsule/) | Reproducibility capsules, multi-target containerization, CycloneDX SBOMs, and verification |
 
 ## License
 
