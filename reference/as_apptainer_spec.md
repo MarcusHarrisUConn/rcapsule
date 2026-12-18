@@ -104,14 +104,14 @@ writeLines(c("library(jsonlite)", "cat('ok\\n')"), file.path(tmp, "run.R"))
 spec <- as_apptainer_spec(tmp)
 spec
 #> 
-#> ── rcapsule Apptainer Spec Descriptor: rcapsule_hpc_spec_1a63556a44bc ──────────
+#> ── rcapsule Apptainer Spec Descriptor: rcapsule_hpc_spec_1a4577a759c7 ──────────
 #> • Base image: "rocker/r-ver:4.6.2" (Bootstrap: docker)
 #> • Project type: "analysis" | R: "4.6.2" | Workdir: /capsule
 #> • Entrypoint: "run.R"
 #> • Dependencies: 1 R pkg(s), 1 apt pkg(s), 0 Python pkg(s)
 #> • Toolchains: standard R
 #> • HPC bind paths: /scratch, /work, /data
-#> • Recipe SHA-256: "1c7f396850a1396a"...
+#> • Recipe SHA-256: "d40af881ec8f9222"...
 names(as.list(spec))
 #>  [1] "schema_version"  "project_name"    "project_type"    "r_version"      
 #>  [5] "bootstrap"       "base_image"      "workdir"         "entrypoint"     

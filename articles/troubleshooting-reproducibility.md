@@ -3,7 +3,7 @@
 ## Overview
 
 Even well-intentioned R projects fail to reproduce in subtle real-world
-ways. This guide covers the four most common failure modes—and how
+ways. This guide covers the four most common failure modes and how
 `rcapsule` detects and resolves each one:
 
 1.  **Hidden `.Rprofile` portability hazards** (machine-specific

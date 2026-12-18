@@ -10,7 +10,7 @@ across machines, and **clean handoff contracts** for HPC cluster
 schedulers and external audit scripts.
 
 This vignette walks through the v0.4.0 supply-chain and ecosystem
-workflows in `rcapsule` — all running 100% offline with zero external
+workflows in `rcapsule`, all running 100% offline with zero external
 dependencies:
 
 1.  **CycloneDX 1.5 SBOM generation & validation**
@@ -87,11 +87,11 @@ sbom
 ```
 
     #> 
-    #> ── rcapsule CycloneDX 1.5 SBOM: rcapsule_sbom_vig_1ef46ce8a547 ─────────────────
-    #> • Serial number: "urn:uuid:48fbfcad-a4f4-4585-ab1e-b4c066505be1"
+    #> ── rcapsule CycloneDX 1.5 SBOM: rcapsule_sbom_vig_1f1017f0edd6 ─────────────────
+    #> • Serial number: "urn:uuid:9c589877-14d3-4937-bbe9-71704636fbd1"
     #> • Total components: 38 (R=5, apt=25, PyPI=2, toolchains=6)
     #> • Dependencies graph entries: 4
-    #> • Output file: /tmp/RtmpMjAom2/rcapsule_sbom_vig_1ef46ce8a547/sbom.cdx.json
+    #> • Output file: /tmp/Rtmp9VDYZp/rcapsule_sbom_vig_1f1017f0edd6/sbom.cdx.json
 
 Every component carries a standardized Package URL (`purl`) spanning
 CRAN, GitHub, Bioconductor, Debian `apt`, PyPI, and scientific
@@ -130,10 +130,10 @@ or cross-machine comparison
 ([`diff_capsules()`](https://marcusharrisphd.com/rcapsule/reference/diff_capsules.md))
 detects divergence,
 [`diagnose_reproducibility()`](https://marcusharrisphd.com/rcapsule/reference/diagnose_reproducibility.md)
-classifies root causes — including manifest tampering, HMAC failure,
+classifies root causes (including manifest tampering, HMAC failure,
 input/script drift, `CRLF` vs. `LF` line-ending changes, structural
 schema drift, embedded PDF/PNG metadata changes, small Monte Carlo /
-BLAS rounding drift, and unseeded large divergence — and outputs ranked
+BLAS rounding drift, and unseeded large divergence) and outputs ranked
 remediation steps.
 
 ### Example A: Detecting Windows `CRLF` vs. Unix `LF` Line-Ending Drift
@@ -197,8 +197,8 @@ diag_mc$remediations
 ### Exporting a Structured Apptainer Descriptor for HPC Orchestrators
 
 HPC job schedulers (such as Slurm array runners) often need structured
-container metadata — pinned base image, `%environment` variables, bind
-mounts, runscript commands, and the `.def` recipe `SHA-256` — without
+container metadata (pinned base image, `%environment` variables, bind
+mounts, runscript commands, and the `.def` recipe `SHA-256`) without
 taking a hard dependency on `rcapsule`.
 [`as_apptainer_spec()`](https://marcusharrisphd.com/rcapsule/reference/as_apptainer_spec.md)
 provides a stable, plain-list-convertible handoff contract:
@@ -211,14 +211,14 @@ hpc_spec <- as_apptainer_spec(
 )
 hpc_spec
 #> 
-#> ── rcapsule Apptainer Spec Descriptor: rcapsule_sbom_vig_1ef46ce8a547 ──────────
+#> ── rcapsule Apptainer Spec Descriptor: rcapsule_sbom_vig_1f1017f0edd6 ──────────
 #> • Base image: "rocker/r-ver:4.4.2" (Bootstrap: docker)
 #> • Project type: "quarto" | R: "4.4.2" | Workdir: /capsule
 #> • Entrypoint: "manuscript.qmd"
 #> • Dependencies: 5 R pkg(s), 25 apt pkg(s), 2 Python pkg(s)
 #> • Toolchains: cmdstan, cpp, latex, python, quarto
 #> • HPC bind paths: /scratch, /work, /projects
-#> • Recipe SHA-256: "b891995a71e71d82"...
+#> • Recipe SHA-256: "04f17becbfcd1f34"...
 plain_spec <- as.list(hpc_spec)
 plain_spec[c("schema_version", "base_image", "toolchains", "bind_paths")]
 #> $schema_version
@@ -268,8 +268,8 @@ audit <- verify_with_script(
 audit
 #> 
 #> ── rcapsule Isolated Script Audit: PASSED ──────────────────────────────────────
-#> • Script: external_check_1ef45a321cfb.R (SHA-256: 3a7f75bd059c...)
-#> • Exit status: 0 | Duration: 0.201s | Scrubbed env vars: 41
+#> • Script: external_check_1f10379e4d93.R (SHA-256: 3a7f75bd059c...)
+#> • Exit status: 0 | Duration: 0.173s | Scrubbed env vars: 41
 #> • Created/modified artifacts: 1
 #> 
 #> ── Expected Output Checks ──

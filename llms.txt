@@ -48,7 +48,10 @@ deployment.
 
 ``` r
 
-# Install development version from GitHub
+# Install from CRAN (once available)
+install.packages("rcapsule")
+
+# Or install the development version from GitHub
 # remotes::install_github("MarcusHarrisUConn/rcapsule")
 ```
 
@@ -118,8 +121,9 @@ export_capsule_bundle(
   [`verify_with_script()`](https://marcusharrisphd.com/rcapsule/reference/verify_with_script.md)
   audits.
 - See
-  [ARCHITECTURE.md](https://marcusharrisphd.com/rcapsule/ARCHITECTURE.md)
-  and [SECURITY.md](https://marcusharrisphd.com/rcapsule/SECURITY.md)
+  [`ARCHITECTURE.md`](https://marcusharrisphd.com/rcapsule/ARCHITECTURE.html)
+  and
+  [`SECURITY.md`](https://marcusharrisphd.com/rcapsule/SECURITY.html)
   for architecture and red-team security details.
 
 ## Quantitative Research Suite

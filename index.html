@@ -155,7 +155,10 @@
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Install development version from GitHub</span></span>
+<code class="sourceCode R"><span><span class="co"># Install from CRAN (once available)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"rcapsule"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Or install the development version from GitHub</span></span>
 <span><span class="co"># remotes::install_github("MarcusHarrisUConn/rcapsule")</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -212,7 +215,7 @@
 <code><a href="articles/troubleshooting-reproducibility.html">vignette("troubleshooting-reproducibility", package = "rcapsule")</a></code>: Monte Carlo <code>atol</code>/<code>rtol</code> tolerances, <code>.Rprofile</code> traps, <code>targets</code> pipelines, and Apple Silicon vs. <code>amd64</code> builds.</li>
 <li>
 <code><a href="articles/sbom-and-supply-chain.html">vignette("sbom-and-supply-chain", package = "rcapsule")</a></code>: CycloneDX 1.5 SBOMs, automated <code><a href="reference/diagnose_reproducibility.html">diagnose_reproducibility()</a></code>, HPC <code><a href="reference/as_apptainer_spec.html">as_apptainer_spec()</a></code>, and isolated <code><a href="reference/verify_with_script.html">verify_with_script()</a></code> audits.</li>
-<li>See <a href="ARCHITECTURE.html">ARCHITECTURE.md</a> and <a href="SECURITY.html">SECURITY.md</a> for architecture and red-team security details.</li>
+<li>See <a href="https://marcusharrisphd.com/rcapsule/ARCHITECTURE.html"><code>ARCHITECTURE.md</code></a> and <a href="https://marcusharrisphd.com/rcapsule/SECURITY.html"><code>SECURITY.md</code></a> for architecture and red-team security details.</li>
 </ul>
 </div>
 <div class="section level2">
