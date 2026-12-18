@@ -137,7 +137,7 @@ test_that("diagnose_reproducibility classifies every verification and diff root 
   d_tamp <- diagnose_reproducibility(v_tamp)
   expect_true("manifest_tampering" %in% d_tamp$findings$category)
 
-  # 3. Line-ending drift (CRLF vs LF — use binary writeBin so Windows never converts LF to CRLF)
+  # 3. Line-ending drift (CRLF vs LF; use binary writeBin so Windows never converts LF to CRLF)
   dir_crlf <- withr::local_tempdir()
   writeLines("writeBin(charToRaw('a,b\\n1,2\\n'), 'out.csv')", file.path(dir_crlf, "run.R"))
   # Reference file written with Windows CRLF
@@ -185,8 +185,10 @@ test_that("diagnose_reproducibility classifies every verification and diff root 
 
   # Large divergence with seed changed -> rng_drift + unseeded_large_divergence
   writeLines("write.csv(data.frame(x = rnorm(3, sd = 10)), 'out.csv', row.names = FALSE)", file.path(dir_num, "run.R"))
-  set.seed(1L)
-  write.csv(data.frame(x = rnorm(3, sd = 10)), file.path(dir_num, "out.csv"), row.names = FALSE)
+  withr::with_seed(
+    1L,
+    write.csv(data.frame(x = rnorm(3, sd = 10)), file.path(dir_num, "out.csv"), row.names = FALSE)
+  )
   m_big <- create_capsule_manifest(dir_num, outputs = "out.csv", seed = 1L)
   v_big <- verify_capsule(m_big, path = dir_num, seed = 999L)
   d_big <- diagnose_reproducibility(v_big)

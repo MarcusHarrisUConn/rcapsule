@@ -31,7 +31,10 @@
 ## Installation
 
 ```r
-# Install development version from GitHub
+# Install from CRAN (once available)
+install.packages("rcapsule")
+
+# Or install the development version from GitHub
 # remotes::install_github("MarcusHarrisUConn/rcapsule")
 ```
 
@@ -82,7 +85,7 @@ export_capsule_bundle(
 - `vignette("journal-submission-workflow", package = "rcapsule")`: Signed peer-review capsules, cross-machine `diff_capsules()`, and `export_capsule_bundle()`.
 - `vignette("troubleshooting-reproducibility", package = "rcapsule")`: Monte Carlo `atol`/`rtol` tolerances, `.Rprofile` traps, `targets` pipelines, and Apple Silicon vs. `amd64` builds.
 - `vignette("sbom-and-supply-chain", package = "rcapsule")`: CycloneDX 1.5 SBOMs, automated `diagnose_reproducibility()`, HPC `as_apptainer_spec()`, and isolated `verify_with_script()` audits.
-- See [ARCHITECTURE.md](ARCHITECTURE.md) and [SECURITY.md](SECURITY.md) for architecture and red-team security details.
+- See [`ARCHITECTURE.md`](https://marcusharrisphd.com/rcapsule/ARCHITECTURE.html) and [`SECURITY.md`](https://marcusharrisphd.com/rcapsule/SECURITY.html) for architecture and red-team security details.
 
 ## Quantitative Research Suite
 

@@ -1,4 +1,6 @@
-library(testthat)
-library(rcapsule)
+if (requireNamespace("testthat", quietly = TRUE)) {
+  library(testthat)
+  library(rcapsule)
 
-test_check("rcapsule")
+  test_check("rcapsule")
+}

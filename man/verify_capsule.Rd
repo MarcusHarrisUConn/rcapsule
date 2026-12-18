@@ -100,8 +100,12 @@ writeLines(
     "write.csv(df, 'result.csv', row.names = FALSE)"),
   file.path(tmp, "run.R")
 )
-set.seed(123)
-write.csv(data.frame(id = 1:3, val = rnorm(3)), file.path(tmp, "result.csv"), row.names = FALSE)
+invisible(callr::rscript(
+  script = NULL,
+  cmdargs = c("-e", "set.seed(123L); source('run.R')"),
+  wd = tmp,
+  show = FALSE
+))
 m <- create_capsule_manifest(tmp, outputs = "result.csv", seed = 123L)
 res <- verify_capsule(m, path = tmp, runner = "sandbox")
 res$status

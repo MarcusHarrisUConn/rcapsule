@@ -144,11 +144,13 @@ write_runner_bootstrap <- function(sandbox_dir, entrypoint, seed, rng_kind) {
   } else if (ext == "qmd") {
     lines <- c(
       lines,
+      "if (!requireNamespace('quarto', quietly = TRUE)) stop(\"Package 'quarto' is required to verify .qmd entrypoints.\")",
       sprintf("quarto::quarto_render(%s)", deparse(entrypoint))
     )
   } else if (ext == "rmd") {
     lines <- c(
       lines,
+      "if (!requireNamespace('rmarkdown', quietly = TRUE)) stop(\"Package 'rmarkdown' is required to verify .Rmd entrypoints.\")",
       sprintf("rmarkdown::render(%s, quiet = TRUE)", deparse(entrypoint))
     )
   } else {
@@ -401,8 +403,12 @@ run_in_docker <- function(root, sandbox_dir, docker_image, docker_tag, seed, env
 #'     "write.csv(df, 'result.csv', row.names = FALSE)"),
 #'   file.path(tmp, "run.R")
 #' )
-#' set.seed(123)
-#' write.csv(data.frame(id = 1:3, val = rnorm(3)), file.path(tmp, "result.csv"), row.names = FALSE)
+#' invisible(callr::rscript(
+#'   script = NULL,
+#'   cmdargs = c("-e", "set.seed(123L); source('run.R')"),
+#'   wd = tmp,
+#'   show = FALSE
+#' ))
 #' m <- create_capsule_manifest(tmp, outputs = "result.csv", seed = 123L)
 #' res <- verify_capsule(m, path = tmp, runner = "sandbox")
 #' res$status

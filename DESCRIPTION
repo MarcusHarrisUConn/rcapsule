@@ -2,21 +2,23 @@ Package: rcapsule
 Title: Reproducibility Capsules and Multi-Target Containerization
 Version: 0.6.0
 Authors@R:
-    person("Marcus", "Harris", , "marcus.harris.uconn@gmail.com", role = c("aut", "cre", "cph"))
-Description: Compiles R analysis projects, 'Quarto' manuscripts, 'R Markdown'
-    reports, R packages, 'targets' pipelines, and 'Shiny' applications into
-    lean, layer-cached 'Docker' files, multi-service 'docker-compose.yml'
-    stacks, and HPC-ready 'Apptainer' definitions. Resolves full-stack R
-    package, OS system library, and scientific toolchain dependencies
+    person("Marcus", "Harris", email = "marcus.harris.uconn@gmail.com", role = c("aut", "cre", "cph"))
+Description: Compiles R analysis projects, 'Quarto' manuscripts, 'rmarkdown'
+    reports, R packages, 'targets' pipelines, and 'shiny' applications into
+    lean, layer-cached 'Docker' files, multi-service 'Docker Compose' stacks,
+    and high-performance computing 'Apptainer' definitions. Resolves full-stack
+    R package, operating system library, and scientific toolchain dependencies
     ('CmdStan', 'TMB', 'RTMB', 'JAGS', 'C++', 'Rust', 'Python', 'reticulate',
-    'Quarto', and 'LaTeX'), records cryptographically verifiable provenance
-    manifests ('capsule.json') with 'SHA-256' artifact hashes and optional
-    'HMAC-SHA256' signatures, exports and validates 'CycloneDX' 1.5 Software
-    Bills of Materials ('SBOM'), compares runs across machines, diagnoses
-    reproducibility drift with ranked remediations, exports journal-ready
-    peer-review bundles and HPC container descriptors, and executes isolated
-    reproducibility and script audits with exact and numeric-tolerance
-    comparators to produce verification certificates.
+    'Quarto', and 'LaTeX') while auditing container recipes for reproducibility
+    and security issues. Records cryptographically verifiable provenance
+    manifests with Secure Hash Algorithm 256-bit artifact digests and optional
+    keyed-hash message authentication code signatures, and exports and
+    validates 'CycloneDX' 1.5 Software Bills of Materials. Compares runs across
+    machines, diagnoses reproducibility drift with ranked remediations, exports
+    journal-ready peer-review bundles and high-performance computing container
+    descriptors, and executes isolated reproducibility and script audits with
+    exact and numeric-tolerance comparators to produce verification
+    certificates.
 License: MIT + file LICENSE
 URL: https://github.com/MarcusHarrisUConn/rcapsule, https://marcusharrisphd.com/rcapsule/
 BugReports: https://github.com/MarcusHarrisUConn/rcapsule/issues

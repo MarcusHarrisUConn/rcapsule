@@ -23,7 +23,7 @@ diagnostics** when verification runs diverge across machines, and **clean
 handoff contracts** for HPC cluster schedulers and external audit scripts.
 
 This vignette walks through the v0.4.0 supply-chain and ecosystem workflows in
-`rcapsule` — all running 100% offline with zero external dependencies:
+`rcapsule`, all running 100% offline with zero external dependencies:
 
 1. **CycloneDX 1.5 SBOM generation & validation** (`export_sbom()`, `validate_sbom()`).
 2. **Automated reproducibility drift diagnostics** (`diagnose_reproducibility()`).
@@ -108,10 +108,10 @@ val
 
 When a verification audit (`verify_capsule()`) or cross-machine comparison
 (`diff_capsules()`) detects divergence, `diagnose_reproducibility()` classifies
-root causes — including manifest tampering, HMAC failure, input/script drift,
+root causes (including manifest tampering, HMAC failure, input/script drift,
 `CRLF` vs. `LF` line-ending changes, structural schema drift, embedded PDF/PNG
 metadata changes, small Monte Carlo / BLAS rounding drift, and unseeded large
-divergence — and outputs ranked remediation steps.
+divergence) and outputs ranked remediation steps.
 
 ### Example A: Detecting Windows `CRLF` vs. Unix `LF` Line-Ending Drift
 
@@ -156,8 +156,8 @@ diag_mc$remediations
 ### Exporting a Structured Apptainer Descriptor for HPC Orchestrators
 
 HPC job schedulers (such as Slurm array runners) often need structured container
-metadata — pinned base image, `%environment` variables, bind mounts, runscript
-commands, and the `.def` recipe `SHA-256` — without taking a hard dependency on
+metadata (pinned base image, `%environment` variables, bind mounts, runscript
+commands, and the `.def` recipe `SHA-256`) without taking a hard dependency on
 `rcapsule`. `as_apptainer_spec()` provides a stable, plain-list-convertible
 handoff contract:
 
