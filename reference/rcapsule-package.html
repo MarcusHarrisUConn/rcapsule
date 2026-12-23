@@ -11,7 +11,7 @@ targets pipelines, and Shiny applications."><meta property="og:image" content="h
 
     <a class="navbar-brand me-2" href="../index.html">rcapsule</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,14 +64,18 @@ analysis repositories, Quarto manuscripts, R Markdown reports, R packages,
 <li><p><strong>Compile &amp; lint containers</strong>: <code><a href="compile_dockerfile.html">compile_dockerfile()</a></code>,
 <code><a href="compile_compose.html">compile_compose()</a></code>, <code><a href="compile_apptainer.html">compile_apptainer()</a></code>, <code><a href="lint_container_spec.html">lint_container_spec()</a></code>,
 <code><a href="as_apptainer_spec.html">as_apptainer_spec()</a></code></p></li>
-<li><p><strong>Cryptographic manifests, SBOM &amp; diffing</strong>: <code><a href="create_capsule_manifest.html">create_capsule_manifest()</a></code>,
-<code><a href="read_capsule_manifest.html">read_capsule_manifest()</a></code>, <code><a href="write_capsule_manifest.html">write_capsule_manifest()</a></code>, <code><a href="sign_manifest.html">sign_manifest()</a></code>,
+<li><p><strong>Cryptographic manifests, SBOM, FAIR archive &amp; diffing</strong>:
+<code><a href="create_capsule_manifest.html">create_capsule_manifest()</a></code>, <code><a href="read_capsule_manifest.html">read_capsule_manifest()</a></code>,
+<code><a href="write_capsule_manifest.html">write_capsule_manifest()</a></code>, <code><a href="sign_manifest.html">sign_manifest()</a></code>,
 <code><a href="verify_manifest_integrity.html">verify_manifest_integrity()</a></code>, <code><a href="diff_capsules.html">diff_capsules()</a></code>, <code><a href="export_sbom.html">export_sbom()</a></code>,
-<code><a href="validate_sbom.html">validate_sbom()</a></code></p></li>
-<li><p><strong>Isolated verification, diagnostics &amp; publishing</strong>: <code><a href="verify_capsule.html">verify_capsule()</a></code>,
+<code><a href="validate_sbom.html">validate_sbom()</a></code>, <code><a href="export_zenodo_metadata.html">export_zenodo_metadata()</a></code>, <code><a href="export_rocrate.html">export_rocrate()</a></code>,
+<code><a href="validate_rocrate.html">validate_rocrate()</a></code></p></li>
+<li><p><strong>Isolated verification, build context, CI &amp; studio</strong>: <code><a href="verify_capsule.html">verify_capsule()</a></code>,
 <code><a href="verify_with_script.html">verify_with_script()</a></code>, <code><a href="compare_artifacts.html">compare_artifacts()</a></code>,
 <code><a href="diagnose_reproducibility.html">diagnose_reproducibility()</a></code>, <code><a href="render_certificate.html">render_certificate()</a></code>,
-<code><a href="export_capsule_bundle.html">export_capsule_bundle()</a></code>, <code><a href="build_capsule.html">build_capsule()</a></code></p></li>
+<code><a href="stage_build_context.html">stage_build_context()</a></code>, <code><a href="use_rcapsule_github_action.html">use_rcapsule_github_action()</a></code>,
+<code><a href="export_capsule_bundle.html">export_capsule_bundle()</a></code>, <code><a href="build_capsule.html">build_capsule()</a></code>, <code><a href="rcapsule_app.html">rcapsule_app()</a></code>,
+<code><a href="run_rcapsule_app.html">run_rcapsule_app()</a></code></p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

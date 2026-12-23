@@ -70,8 +70,8 @@ writeLines(c("library(stats)", "x <- rnorm(10)"), file.path(tmp, "analysis.R"))
 sc <- scan_project(tmp)
 sc
 #> 
-#> ── rcapsule Project Scan: rcapsule_scan_demo_1a453f07c29f ──────────────────────
-#> • Path: /tmp/RtmpxcB5Bs/rcapsule_scan_demo_1a453f07c29f
+#> ── rcapsule Project Scan: rcapsule_scan_demo_194641cb7f1e ──────────────────────
+#> • Path: /tmp/RtmpPrNJg4/rcapsule_scan_demo_194641cb7f1e
 #> • Project type: "analysis" (roles: analysis)
 #> • R version: "4.6.2" | renv.lock: FALSE | DESCRIPTION: FALSE
 #> • Entrypoint: "analysis.R"

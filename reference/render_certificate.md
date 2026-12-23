@@ -56,9 +56,9 @@ m <- create_capsule_manifest(tmp, outputs = "out.csv", seed = 1L)
 v <- verify_capsule(m, path = tmp)
 cert <- render_certificate(v, output = file.path(tmp, "certificate"))
 cert$files
-#>                                                    markdown 
-#>   "/tmp/RtmpxcB5Bs/rcapsule_cert_1a451d5d06/certificate.md" 
-#>                                                        html 
-#> "/tmp/RtmpxcB5Bs/rcapsule_cert_1a451d5d06/certificate.html" 
+#>                                                      markdown 
+#>   "/tmp/RtmpPrNJg4/rcapsule_cert_19467f06f84f/certificate.md" 
+#>                                                          html 
+#> "/tmp/RtmpPrNJg4/rcapsule_cert_19467f06f84f/certificate.html" 
 unlink(tmp, recursive = TRUE)
 ```

@@ -87,11 +87,11 @@ sbom
 ```
 
     #> 
-    #> ── rcapsule CycloneDX 1.5 SBOM: rcapsule_sbom_vig_1f1017f0edd6 ─────────────────
-    #> • Serial number: "urn:uuid:9c589877-14d3-4937-bbe9-71704636fbd1"
+    #> ── rcapsule CycloneDX 1.5 SBOM: rcapsule_sbom_vig_1e857ba1cbbe ─────────────────
+    #> • Serial number: "urn:uuid:3c7d6a63-2e1f-46cf-89da-68d56b061a62"
     #> • Total components: 38 (R=5, apt=25, PyPI=2, toolchains=6)
     #> • Dependencies graph entries: 4
-    #> • Output file: /tmp/Rtmp9VDYZp/rcapsule_sbom_vig_1f1017f0edd6/sbom.cdx.json
+    #> • Output file: /tmp/RtmpmpMz7d/rcapsule_sbom_vig_1e857ba1cbbe/sbom.cdx.json
 
 Every component carries a standardized Package URL (`purl`) spanning
 CRAN, GitHub, Bioconductor, Debian `apt`, PyPI, and scientific
@@ -211,14 +211,14 @@ hpc_spec <- as_apptainer_spec(
 )
 hpc_spec
 #> 
-#> ── rcapsule Apptainer Spec Descriptor: rcapsule_sbom_vig_1f1017f0edd6 ──────────
+#> ── rcapsule Apptainer Spec Descriptor: rcapsule_sbom_vig_1e857ba1cbbe ──────────
 #> • Base image: "rocker/r-ver:4.4.2" (Bootstrap: docker)
 #> • Project type: "quarto" | R: "4.4.2" | Workdir: /capsule
 #> • Entrypoint: "manuscript.qmd"
 #> • Dependencies: 5 R pkg(s), 25 apt pkg(s), 2 Python pkg(s)
 #> • Toolchains: cmdstan, cpp, latex, python, quarto
 #> • HPC bind paths: /scratch, /work, /projects
-#> • Recipe SHA-256: "04f17becbfcd1f34"...
+#> • Recipe SHA-256: "fff4a46d03eecdb4"...
 plain_spec <- as.list(hpc_spec)
 plain_spec[c("schema_version", "base_image", "toolchains", "bind_paths")]
 #> $schema_version
@@ -268,8 +268,8 @@ audit <- verify_with_script(
 audit
 #> 
 #> ── rcapsule Isolated Script Audit: PASSED ──────────────────────────────────────
-#> • Script: external_check_1f10379e4d93.R (SHA-256: 3a7f75bd059c...)
-#> • Exit status: 0 | Duration: 0.173s | Scrubbed env vars: 41
+#> • Script: external_check_1e8515465c56.R (SHA-256: 3a7f75bd059c...)
+#> • Exit status: 0 | Duration: 0.131s | Scrubbed env vars: 41
 #> • Created/modified artifacts: 1
 #> 
 #> ── Expected Output Checks ──

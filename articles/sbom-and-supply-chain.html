@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">rcapsule</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -172,11 +172,11 @@ remotes.</p>
 <span><span class="va">sbom</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/export_sbom.html">export_sbom</a></span><span class="op">(</span><span class="va">proj</span>, manifest <span class="op">=</span> <span class="va">manifest</span>, output <span class="op">=</span> <span class="va">sbom_path</span><span class="op">)</span></span>
 <span><span class="va">sbom</span></span></code></pre></div>
 <pre><code><span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">rcapsule CycloneDX 1.5 SBOM: rcapsule_sbom_vig_1f1017f0edd6</span> <span style="color: #00BBBB;">─────────────────</span></span></span>
-<span><span class="co">#&gt; • Serial number: <span style="color: #0000BB;">"urn:uuid:9c589877-14d3-4937-bbe9-71704636fbd1"</span></span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">rcapsule CycloneDX 1.5 SBOM: rcapsule_sbom_vig_1e857ba1cbbe</span> <span style="color: #00BBBB;">─────────────────</span></span></span>
+<span><span class="co">#&gt; • Serial number: <span style="color: #0000BB;">"urn:uuid:3c7d6a63-2e1f-46cf-89da-68d56b061a62"</span></span></span>
 <span><span class="co">#&gt; • Total components: <span style="color: #0000BB;">38</span> (R=5, apt=25, PyPI=2, toolchains=6)</span></span>
 <span><span class="co">#&gt; • Dependencies graph entries: <span style="color: #0000BB;">4</span></span></span>
-<span><span class="co">#&gt; • Output file: /tmp/Rtmp9VDYZp/rcapsule_sbom_vig_1f1017f0edd6/sbom.cdx.json</span></span></code></pre>
+<span><span class="co">#&gt; • Output file: /tmp/RtmpmpMz7d/rcapsule_sbom_vig_1e857ba1cbbe/sbom.cdx.json</span></span></code></pre>
 <p>Every component carries a standardized Package URL
 (<code>purl</code>) spanning CRAN, GitHub, Bioconductor, Debian
 <code>apt</code>, PyPI, and scientific toolchains, and the root
@@ -293,14 +293,14 @@ plain-list-convertible handoff contract:</p>
 <span><span class="op">)</span></span>
 <span><span class="va">hpc_spec</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">rcapsule Apptainer Spec Descriptor: rcapsule_sbom_vig_1f1017f0edd6</span> <span style="color: #00BBBB;">──────────</span></span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">rcapsule Apptainer Spec Descriptor: rcapsule_sbom_vig_1e857ba1cbbe</span> <span style="color: #00BBBB;">──────────</span></span></span>
 <span><span class="co">#&gt; • Base image: <span style="color: #0000BB;">"rocker/r-ver:4.4.2"</span> (Bootstrap: docker)</span></span>
 <span><span class="co">#&gt; • Project type: <span style="color: #0000BB;">"quarto"</span> | R: <span style="color: #0000BB;">"4.4.2"</span> | Workdir: <span style="color: #0000BB;">/capsule</span></span></span>
 <span><span class="co">#&gt; • Entrypoint: <span style="color: #0000BB;">"manuscript.qmd"</span></span></span>
 <span><span class="co">#&gt; • Dependencies: 5 R pkg(s), 25 apt pkg(s), 2 Python pkg(s)</span></span>
 <span><span class="co">#&gt; • Toolchains: cmdstan, cpp, latex, python, quarto</span></span>
 <span><span class="co">#&gt; • HPC bind paths: /scratch, /work, /projects</span></span>
-<span><span class="co">#&gt; • Recipe SHA-256: <span style="color: #0000BB;">"04f17becbfcd1f34"</span>...</span></span>
+<span><span class="co">#&gt; • Recipe SHA-256: <span style="color: #0000BB;">"fff4a46d03eecdb4"</span>...</span></span>
 <span><span class="va">plain_spec</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">as.list</a></span><span class="op">(</span><span class="va">hpc_spec</span><span class="op">)</span></span>
 <span><span class="va">plain_spec</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"schema_version"</span>, <span class="st">"base_image"</span>, <span class="st">"toolchains"</span>, <span class="st">"bind_paths"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; $schema_version</span></span>
@@ -349,8 +349,8 @@ leakage of host credentials (<code>AWS_*</code>,
 <span><span class="va">audit</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">rcapsule Isolated Script Audit: PASSED</span> <span style="color: #00BBBB;">──────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; • Script: <span style="color: #0000BB;">external_check_1f10379e4d93.R</span> (SHA-256: 3a7f75bd059c...)</span></span>
-<span><span class="co">#&gt; • Exit status: <span style="color: #0000BB;">0</span> | Duration: 0.173s | Scrubbed env vars: 41</span></span>
+<span><span class="co">#&gt; • Script: <span style="color: #0000BB;">external_check_1e8515465c56.R</span> (SHA-256: 3a7f75bd059c...)</span></span>
+<span><span class="co">#&gt; • Exit status: <span style="color: #0000BB;">0</span> | Duration: 0.131s | Scrubbed env vars: 41</span></span>
 <span><span class="co">#&gt; • Created/modified artifacts: <span style="color: #0000BB;">1</span></span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── <span style="font-weight: bold;">Expected Output Checks</span> ──</span></span>

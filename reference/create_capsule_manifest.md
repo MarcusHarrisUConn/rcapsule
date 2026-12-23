@@ -132,7 +132,7 @@ m <- create_capsule_manifest(tmp, outputs = "out.csv", seed = 42L)
 verify_manifest_integrity(m)
 #> 
 #> ── rcapsule Manifest Integrity: VALID ──────────────────────────────────────────
-#> • Content digest: OK (36dcb0ac6568)
+#> • Content digest: OK (b7395949f349)
 #> • Signed: FALSE | Signature check: "not verified"
 unlink(tmp, recursive = TRUE)
 ```

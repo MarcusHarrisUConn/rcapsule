@@ -1,14 +1,53 @@
 # Package index
 
-## End-to-End Orchestration & Supplement Export
+## End-to-End Orchestration, FAIR Archive & Supplement Export
 
-High-level workflows for building complete reproducibility capsules and
-exporting zip-slip-safe journal peer-review supplements.
+High-level workflows for building reproducibility capsules, staging
+secret-scrubbed container build contexts, generating GitHub Actions CI
+verification workflows, and exporting Zenodo, RO-Crate 1.1, and ZIP
+journal peer-review supplements.
 
 - [`build_capsule()`](https://marcusharrisphd.com/rcapsule/reference/build_capsule.md)
   : Build a Complete Reproducibility Capsule for an R Project
+
 - [`export_capsule_bundle()`](https://marcusharrisphd.com/rcapsule/reference/export_capsule_bundle.md)
   : Export a Journal-Ready Reproducibility Supplement Bundle
+
+- [`stage_build_context()`](https://marcusharrisphd.com/rcapsule/reference/stage_build_context.md)
+  : Stage a Hardened, Secret-Scrubbed Container Build Context
+
+- [`export_zenodo_metadata()`](https://marcusharrisphd.com/rcapsule/reference/export_zenodo_metadata.md)
+  :
+
+  Export Zenodo / OSF Archival Deposit Metadata (`.zenodo.json`)
+
+- [`export_rocrate()`](https://marcusharrisphd.com/rcapsule/reference/export_rocrate.md)
+  :
+
+  Export a W3C RO-Crate 1.1 Research Object Descriptor
+  (`ro-crate-metadata.json`)
+
+- [`validate_rocrate()`](https://marcusharrisphd.com/rcapsule/reference/validate_rocrate.md)
+  : Validate a W3C RO-Crate 1.1 Metadata Document
+
+- [`use_rcapsule_github_action()`](https://marcusharrisphd.com/rcapsule/reference/use_rcapsule_github_action.md)
+  : Generate a GitHub Actions Capsule Verification Workflow
+
+## Interactive Reproducibility Studio
+
+Launch the interactive bslib/Shiny Reproducibility Capsule Studio with
+Emerald/Cyan theming, Light/Dark mode, live sandbox verification, and
+FAIR archive downloads.
+
+- [`rcapsule_app()`](https://marcusharrisphd.com/rcapsule/reference/rcapsule_app.md)
+  :
+
+  Construct the Interactive `rcapsule` Shiny Reproducibility Studio App
+
+- [`run_rcapsule_app()`](https://marcusharrisphd.com/rcapsule/reference/run_rcapsule_app.md)
+  :
+
+  Launch the Interactive `rcapsule` Shiny Reproducibility Studio
 
 ## Full-Stack Project & Toolchain Scanner
 

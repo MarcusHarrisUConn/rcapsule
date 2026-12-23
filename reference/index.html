@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">rcapsule</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,9 +44,9 @@
     </div>
 
     <div class="section level2">
-      <h2 id="end-to-end-orchestration-supplement-export">End-to-End Orchestration &amp; Supplement Export<a class="anchor" aria-label="anchor" href="#end-to-end-orchestration-supplement-export"></a></h2>
+      <h2 id="end-to-end-orchestration-fair-archive-supplement-export">End-to-End Orchestration, FAIR Archive &amp; Supplement Export<a class="anchor" aria-label="anchor" href="#end-to-end-orchestration-fair-archive-supplement-export"></a></h2>
 
-      <div class="section-desc"><p>High-level workflows for building complete reproducibility capsules and exporting zip-slip-safe journal peer-review supplements.</p></div>
+      <div class="section-desc"><p>High-level workflows for building reproducibility capsules, staging secret-scrubbed container build contexts, generating GitHub Actions CI verification workflows, and exporting Zenodo, RO-Crate 1.1, and ZIP journal peer-review supplements.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -66,6 +66,64 @@
 
         </dt>
         <dd>Export a Journal-Ready Reproducibility Supplement Bundle</dd>
+
+        <dt>
+
+          <code><a href="stage_build_context.html">stage_build_context()</a></code>
+
+        </dt>
+        <dd>Stage a Hardened, Secret-Scrubbed Container Build Context</dd>
+
+        <dt>
+
+          <code><a href="export_zenodo_metadata.html">export_zenodo_metadata()</a></code>
+
+        </dt>
+        <dd>Export Zenodo / OSF Archival Deposit Metadata (<code>.zenodo.json</code>)</dd>
+
+        <dt>
+
+          <code><a href="export_rocrate.html">export_rocrate()</a></code>
+
+        </dt>
+        <dd>Export a W3C RO-Crate 1.1 Research Object Descriptor (<code>ro-crate-metadata.json</code>)</dd>
+
+        <dt>
+
+          <code><a href="validate_rocrate.html">validate_rocrate()</a></code>
+
+        </dt>
+        <dd>Validate a W3C RO-Crate 1.1 Metadata Document</dd>
+
+        <dt>
+
+          <code><a href="use_rcapsule_github_action.html">use_rcapsule_github_action()</a></code>
+
+        </dt>
+        <dd>Generate a GitHub Actions Capsule Verification Workflow</dd>
+      </dl></div><div class="section level2">
+      <h2 id="interactive-reproducibility-studio">Interactive Reproducibility Studio<a class="anchor" aria-label="anchor" href="#interactive-reproducibility-studio"></a></h2>
+
+      <div class="section-desc"><p>Launch the interactive bslib/Shiny Reproducibility Capsule Studio with Emerald/Cyan theming, Light/Dark mode, live sandbox verification, and FAIR archive downloads.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="rcapsule_app.html">rcapsule_app()</a></code>
+
+        </dt>
+        <dd>Construct the Interactive <code>rcapsule</code> Shiny Reproducibility Studio App</dd>
+
+        <dt>
+
+          <code><a href="run_rcapsule_app.html">run_rcapsule_app()</a></code>
+
+        </dt>
+        <dd>Launch the Interactive <code>rcapsule</code> Shiny Reproducibility Studio</dd>
       </dl></div><div class="section level2">
       <h2 id="full-stack-project-toolchain-scanner">Full-Stack Project &amp; Toolchain Scanner<a class="anchor" aria-label="anchor" href="#full-stack-project-toolchain-scanner"></a></h2>
 

@@ -1,5 +1,54 @@
 # Changelog
 
+## rcapsule 0.7.0
+
+### FAIR Archival Deposit, Hardened Build Contexts & CI Automation
+
+- Added
+  [`export_zenodo_metadata()`](https://marcusharrisphd.com/rcapsule/reference/export_zenodo_metadata.md)
+  to generate standards-compliant `.zenodo.json` archival deposit
+  descriptors embedding the capsule identifier, R runtime version,
+  SHA-256 manifest digest, detected toolchains, and software keywords
+  for Zenodo and OSF deposits.
+- Added
+  [`export_rocrate()`](https://marcusharrisphd.com/rcapsule/reference/export_rocrate.md)
+  and
+  [`validate_rocrate()`](https://marcusharrisphd.com/rcapsule/reference/validate_rocrate.md)
+  to emit and validate W3C RO-Crate 1.1 (`ro-crate-metadata.json`)
+  JSON-LD research object graphs linking source scripts, data inputs,
+  generated outputs, container recipes, `capsule.json`, CycloneDX 1.5
+  SBOMs, and verification `AssessAction` records.
+- Added
+  [`stage_build_context()`](https://marcusharrisphd.com/rcapsule/reference/stage_build_context.md)
+  to stage clean, deterministic Docker/Apptainer build contexts with a
+  hardened `.dockerignore` while scrubbing or refusing secret files
+  (`.Renviron`, `.env`, `*.pem`, `*.key`, `id_rsa`, `.git/config` with
+  embedded tokens, `.Rprofile` with hardcoded secrets) and blocking
+  symlink escapes.
+- Added
+  [`use_rcapsule_github_action()`](https://marcusharrisphd.com/rcapsule/reference/use_rcapsule_github_action.md)
+  to generate a hardened `.github/workflows/rcapsule-verify.yaml`
+  workflow that replays and verifies capsules on every push and pull
+  request and uploads HTML/Markdown certificates and CycloneDX 1.5 SBOMs
+  as CI artifacts.
+
+### Interactive Reproducibility Capsule Studio
+
+- Added
+  [`rcapsule_app()`](https://marcusharrisphd.com/rcapsule/reference/rcapsule_app.md)
+  (returning a non-blocking `shiny.appobj`) and
+  `run_rcapsule_app(launch = TRUE/FALSE)` alongside standalone
+  `inst/shiny/app/app.R`, featuring an Emerald/Cyan/Deep-Teal `bslib`
+  `zephyr` theme, top-right Light/Dark toggle, bundled live demo study
+  (plus custom local project loading), and four interactive tabs:
+  Project Scan & Container Lint, Multi-Target Recipes (with copy and
+  download buttons), Live Sandbox Verification (with KPI cards, SHA-256
+  table, and HTML certificate download), and SBOM & FAIR Archive
+  downloads.
+- Added `bslib` to `Suggests` alongside `shiny`, strictly guarded via
+  `rlang::check_installed(c("shiny", "bslib"))` for full
+  `_R_CHECK_FORCE_SUGGESTS_=false` compliance.
+
 ## rcapsule 0.6.0
 
 ### Ecosystem Polish, Hex Logo & CRAN Finalization

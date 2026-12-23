@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">rcapsule</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,21 @@
       <small>Source: <a href="https://github.com/MarcusHarrisUConn/rcapsule/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.7.0" id="rcapsule-070">rcapsule 0.7.0<a class="anchor" aria-label="anchor" href="#rcapsule-070"></a></h2>
+<div class="section level3">
+<h3 id="fair-archival-deposit-hardened-build-contexts--ci-automation-0-7-0">FAIR Archival Deposit, Hardened Build Contexts &amp; CI Automation<a class="anchor" aria-label="anchor" href="#fair-archival-deposit-hardened-build-contexts--ci-automation-0-7-0"></a></h3>
+<ul><li>Added <code><a href="../reference/export_zenodo_metadata.html">export_zenodo_metadata()</a></code> to generate standards-compliant <code>.zenodo.json</code> archival deposit descriptors embedding the capsule identifier, R runtime version, SHA-256 manifest digest, detected toolchains, and software keywords for Zenodo and OSF deposits.</li>
+<li>Added <code><a href="../reference/export_rocrate.html">export_rocrate()</a></code> and <code><a href="../reference/validate_rocrate.html">validate_rocrate()</a></code> to emit and validate W3C RO-Crate 1.1 (<code>ro-crate-metadata.json</code>) JSON-LD research object graphs linking source scripts, data inputs, generated outputs, container recipes, <code>capsule.json</code>, CycloneDX 1.5 SBOMs, and verification <code>AssessAction</code> records.</li>
+<li>Added <code><a href="../reference/stage_build_context.html">stage_build_context()</a></code> to stage clean, deterministic Docker/Apptainer build contexts with a hardened <code>.dockerignore</code> while scrubbing or refusing secret files (<code>.Renviron</code>, <code>.env</code>, <code>*.pem</code>, <code>*.key</code>, <code>id_rsa</code>, <code>.git/config</code> with embedded tokens, <code>.Rprofile</code> with hardcoded secrets) and blocking symlink escapes.</li>
+<li>Added <code><a href="../reference/use_rcapsule_github_action.html">use_rcapsule_github_action()</a></code> to generate a hardened <code>.github/workflows/rcapsule-verify.yaml</code> workflow that replays and verifies capsules on every push and pull request and uploads HTML/Markdown certificates and CycloneDX 1.5 SBOMs as CI artifacts.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="interactive-reproducibility-capsule-studio-0-7-0">Interactive Reproducibility Capsule Studio<a class="anchor" aria-label="anchor" href="#interactive-reproducibility-capsule-studio-0-7-0"></a></h3>
+<ul><li>Added <code><a href="../reference/rcapsule_app.html">rcapsule_app()</a></code> (returning a non-blocking <code>shiny.appobj</code>) and <code>run_rcapsule_app(launch = TRUE/FALSE)</code> alongside standalone <code>inst/shiny/app/app.R</code>, featuring an Emerald/Cyan/Deep-Teal <code>bslib</code> <code>zephyr</code> theme, top-right Light/Dark toggle, bundled live demo study (plus custom local project loading), and four interactive tabs: Project Scan &amp; Container Lint, Multi-Target Recipes (with copy and download buttons), Live Sandbox Verification (with KPI cards, SHA-256 table, and HTML certificate download), and SBOM &amp; FAIR Archive downloads.</li>
+<li>Added <code>bslib</code> to <code>Suggests</code> alongside <code>shiny</code>, strictly guarded via <code>rlang::check_installed(c("shiny", "bslib"))</code> for full <code>_R_CHECK_FORCE_SUGGESTS_=false</code> compliance.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.6.0" id="rcapsule-060">rcapsule 0.6.0<a class="anchor" aria-label="anchor" href="#rcapsule-060"></a></h2>
 <div class="section level3">

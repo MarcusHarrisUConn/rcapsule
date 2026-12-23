@@ -85,8 +85,8 @@ d <- diff_capsules(m1, m2, tolerances = list(atol = 1e-3))
 d
 #> 
 #> ── rcapsule Manifest Diff: OUTPUTS EQUIVALENT (DRIFT DETECTED) ─────────────────
-#> • Baseline (A): "cap_5866a76df8fa" (cap_5866a76df8fa)
-#> • Comparison (B): "cap_315c81506871" (cap_315c81506871)
+#> • Baseline (A): "cap_1aa07ea5b52b" (cap_1aa07ea5b52b)
+#> • Comparison (B): "cap_dcd961caa359" (cap_dcd961caa359)
 #> • Environment drift: FALSE (R: 4.6.2 -> 4.6.2; platform: x86_64-pc-linux-gnu ->
 #> x86_64-pc-linux-gnu)
 #> • RNG drift: seed=1 -> 1

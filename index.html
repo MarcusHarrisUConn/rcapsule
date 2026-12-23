@@ -32,7 +32,7 @@
 
     <a class="navbar-brand me-2" href="index.html">rcapsule</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -135,18 +135,18 @@
 <td align="left">Emits pinned, layer-cached multi-stage Dockerfiles (<code>platform</code>, Posit PPM binaries), hardened Shiny + worker + proxy Compose stacks, HPC Apptainer <code>.def</code> recipes, and plain-list Apptainer descriptors for HPC orchestrators; statically audits specs for <code>:latest</code> tags, <code>curl\|sh</code>, root execution, <code>network_mode: host</code>, <code>docker.sock</code> mounts, and baked secrets.</td>
 </tr>
 <tr>
-<td align="left"><strong>3. Cryptographic Provenance, CycloneDX 1.5 SBOM &amp; Diffing</strong></td>
+<td align="left"><strong>3. Cryptographic Provenance, SBOM, FAIR Archive &amp; Diffing</strong></td>
 <td align="left">
-<code><a href="reference/create_capsule_manifest.html">create_capsule_manifest()</a></code>, <code><a href="reference/sign_manifest.html">sign_manifest()</a></code>, <code><a href="reference/verify_manifest_integrity.html">verify_manifest_integrity()</a></code>, <code><a href="reference/diff_capsules.html">diff_capsules()</a></code>, <code><a href="reference/export_sbom.html">export_sbom()</a></code>, <code><a href="reference/validate_sbom.html">validate_sbom()</a></code>
+<code><a href="reference/create_capsule_manifest.html">create_capsule_manifest()</a></code>, <code><a href="reference/sign_manifest.html">sign_manifest()</a></code>, <code><a href="reference/verify_manifest_integrity.html">verify_manifest_integrity()</a></code>, <code><a href="reference/diff_capsules.html">diff_capsules()</a></code>, <code><a href="reference/export_sbom.html">export_sbom()</a></code>, <code><a href="reference/validate_sbom.html">validate_sbom()</a></code>, <code><a href="reference/export_zenodo_metadata.html">export_zenodo_metadata()</a></code>, <code><a href="reference/export_rocrate.html">export_rocrate()</a></code>, <code><a href="reference/validate_rocrate.html">validate_rocrate()</a></code>
 </td>
-<td align="left">Generates canonical UTF-8 <code>capsule.json</code> (schema v1.0.0) with Git state, environment digest, RNG kind/seed, <code>SHA-256</code> hashes, and constant-time <code>HMAC-SHA256</code> verification; exports/validates CycloneDX 1.5 SBOMs (<code>pkg:cran</code>, <code>pkg:github</code>, <code>pkg:bioconductor</code>, <code>pkg:deb</code>, <code>pkg:pypi</code>, toolchains); diffs runs across machines (<code>Laptop</code> vs. <code>HPC</code>).</td>
+<td align="left">Generates canonical UTF-8 <code>capsule.json</code> (schema v1.0.0) with Git state, environment digest, RNG kind/seed, <code>SHA-256</code> hashes, and constant-time <code>HMAC-SHA256</code> verification; exports and validates CycloneDX 1.5 SBOMs, W3C RO-Crate 1.1 research objects, and <code>.zenodo.json</code> deposit descriptors; diffs runs across machines (<code>Laptop</code> vs. <code>HPC</code>).</td>
 </tr>
 <tr>
-<td align="left"><strong>4. Isolated Auditor, Diagnostics, Certificates &amp; Bundler</strong></td>
+<td align="left"><strong>4. Isolated Auditor, Build Contexts, CI &amp; Interactive Studio</strong></td>
 <td align="left">
-<code><a href="reference/verify_capsule.html">verify_capsule()</a></code>, <code><a href="reference/verify_with_script.html">verify_with_script()</a></code>, <code><a href="reference/compare_artifacts.html">compare_artifacts()</a></code>, <code><a href="reference/diagnose_reproducibility.html">diagnose_reproducibility()</a></code>, <code><a href="reference/render_certificate.html">render_certificate()</a></code>, <code><a href="reference/export_capsule_bundle.html">export_capsule_bundle()</a></code>, <code><a href="reference/build_capsule.html">build_capsule()</a></code>
+<code><a href="reference/verify_capsule.html">verify_capsule()</a></code>, <code><a href="reference/verify_with_script.html">verify_with_script()</a></code>, <code><a href="reference/compare_artifacts.html">compare_artifacts()</a></code>, <code><a href="reference/diagnose_reproducibility.html">diagnose_reproducibility()</a></code>, <code><a href="reference/render_certificate.html">render_certificate()</a></code>, <code><a href="reference/stage_build_context.html">stage_build_context()</a></code>, <code><a href="reference/use_rcapsule_github_action.html">use_rcapsule_github_action()</a></code>, <code><a href="reference/export_capsule_bundle.html">export_capsule_bundle()</a></code>, <code><a href="reference/build_capsule.html">build_capsule()</a></code>, <code><a href="reference/rcapsule_app.html">rcapsule_app()</a></code>, <code><a href="reference/run_rcapsule_app.html">run_rcapsule_app()</a></code>
 </td>
-<td align="left">Re-runs pipelines and external <code>.R</code> audit scripts in an isolated local sandbox (scrubbing ambient host credentials and detecting extra artifacts) or Docker container, compares CSV/TSV/JSON/RDS outputs with exact and <code>atol</code>/<code>rtol</code> comparators, classifies drift root causes with ranked remediations, renders CSP-hardened HTML5/Markdown certificates, and packages journal-ready ZIP supplements.</td>
+<td align="left">Re-runs pipelines and external <code>.R</code> audit scripts in an isolated sandbox (scrubbing ambient host credentials) or Docker container, compares CSV/TSV/JSON/RDS outputs with exact and <code>atol</code>/<code>rtol</code> comparators, stages secret-scrubbed container build contexts, writes GitHub Actions verification workflows, renders CSP-hardened HTML5/Markdown certificates, packages journal-ready ZIP supplements, and provides an interactive <code>bslib</code>/Shiny Capsule Studio.</td>
 </tr>
 </tbody>
 </table>
@@ -192,14 +192,23 @@
 <span><span class="co"># 4. Diagnose any verification failure or cross-machine drift</span></span>
 <span><span class="fu"><a href="reference/diagnose_reproducibility.html">diagnose_reproducibility</a></span><span class="op">(</span><span class="va">bundle</span><span class="op">$</span><span class="va">verification</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># 5. Export a zip-slip-safe journal peer-review supplement bundle</span></span>
+<span><span class="co"># 5. Export FAIR archival metadata (.zenodo.json, W3C RO-Crate 1.1) and GitHub Actions CI</span></span>
+<span><span class="fu"><a href="reference/export_zenodo_metadata.html">export_zenodo_metadata</a></span><span class="op">(</span><span class="st">"path/to/project"</span>, manifest <span class="op">=</span> <span class="va">bundle</span><span class="op">$</span><span class="va">manifest</span>, output <span class="op">=</span> <span class="st">".zenodo.json"</span><span class="op">)</span></span>
+<span><span class="va">roc</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/export_rocrate.html">export_rocrate</a></span><span class="op">(</span><span class="st">"path/to/project"</span>, manifest <span class="op">=</span> <span class="va">bundle</span><span class="op">$</span><span class="va">manifest</span>, sbom <span class="op">=</span> <span class="va">sbom</span>, verification <span class="op">=</span> <span class="va">bundle</span><span class="op">$</span><span class="va">verification</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/validate_rocrate.html">validate_rocrate</a></span><span class="op">(</span><span class="va">roc</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/use_rcapsule_github_action.html">use_rcapsule_github_action</a></span><span class="op">(</span><span class="st">"path/to/project"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># 6. Export a zip-slip-safe journal peer-review supplement bundle</span></span>
 <span><span class="fu"><a href="reference/export_capsule_bundle.html">export_capsule_bundle</a></span><span class="op">(</span></span>
 <span>  path         <span class="op">=</span> <span class="st">"path/to/project"</span>,</span>
 <span>  output       <span class="op">=</span> <span class="st">"journal_supplement.zip"</span>,</span>
 <span>  manifest     <span class="op">=</span> <span class="va">bundle</span><span class="op">$</span><span class="va">manifest</span>,</span>
 <span>  verification <span class="op">=</span> <span class="va">bundle</span><span class="op">$</span><span class="va">verification</span>,</span>
 <span>  platform     <span class="op">=</span> <span class="st">"linux/amd64"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># 7. Launch the interactive bslib/Shiny Reproducibility Capsule Studio</span></span>
+<span><span class="fu"><a href="reference/run_rcapsule_app.html">run_rcapsule_app</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="vignettes--guides">Vignettes &amp; Guides<a class="anchor" aria-label="anchor" href="#vignettes--guides"></a>
