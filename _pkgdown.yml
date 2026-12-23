@@ -40,13 +40,29 @@ articles:
       - sbom-and-supply-chain
 
 reference:
-  - title: "End-to-End Orchestration & Supplement Export"
+  - title: "End-to-End Orchestration, FAIR Archive & Supplement Export"
     desc: >
-      High-level workflows for building complete reproducibility capsules and
-      exporting zip-slip-safe journal peer-review supplements.
+      High-level workflows for building reproducibility capsules, staging
+      secret-scrubbed container build contexts, generating GitHub Actions CI
+      verification workflows, and exporting Zenodo, RO-Crate 1.1, and ZIP
+      journal peer-review supplements.
     contents:
       - build_capsule
       - export_capsule_bundle
+      - stage_build_context
+      - export_zenodo_metadata
+      - export_rocrate
+      - validate_rocrate
+      - use_rcapsule_github_action
+
+  - title: "Interactive Reproducibility Studio"
+    desc: >
+      Launch the interactive bslib/Shiny Reproducibility Capsule Studio with
+      Emerald/Cyan theming, Light/Dark mode, live sandbox verification, and
+      FAIR archive downloads.
+    contents:
+      - rcapsule_app
+      - run_rcapsule_app
 
   - title: "Full-Stack Project & Toolchain Scanner"
     desc: >

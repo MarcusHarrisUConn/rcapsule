@@ -1,6 +1,6 @@
 ---
-title: "rcapsule Field Guide: Reproducibility Capsules & Multi-Target Containerization for R"
-subtitle: "From Static Project Scanning to Cryptographically Verified Journal Supplements"
+title: "rcapsule Field Guide: Reproducibility Capsules & Multi-Target Containerization"
+subtitle: "From Static Project Scanning to Cryptographically Verified FAIR Archives (v0.7.0)"
 author: "Marcus Harris"
 date: "2026"
 output:
@@ -178,7 +178,18 @@ hpc_spec$base_image
 
 # Exporting a Journal Peer-Review Supplement
 
+```r
+# Launch the interactive bslib/Shiny Reproducibility Capsule Studio locally:
+rcapsule::run_rcapsule_app()
+```
+
 ```{r export-demo}
+zen <- export_zenodo_metadata(demo, manifest = bundle$manifest, creators = "Harris, Marcus")
+roc <- export_rocrate(demo, manifest = bundle$manifest, sbom = sbom, verification = bundle$verification)
+validate_rocrate(roc)$valid
+ctx_dir <- file.path(tempdir(), "field_guide_build_ctx")
+ctx <- stage_build_context(demo, out_dir = ctx_dir, overwrite = TRUE)
+ctx$n_staged
 zip_out <- file.path(tempdir(), "field_guide_supplement.zip")
 exported <- export_capsule_bundle(
   path         = demo,
@@ -190,7 +201,7 @@ exported <- export_capsule_bundle(
   overwrite    = TRUE
 )
 exported$files
-unlink(c(demo, zip_out), recursive = TRUE)
+unlink(c(demo, ctx_dir, zip_out), recursive = TRUE)
 ```
 
 # Summary Checklist for Authors

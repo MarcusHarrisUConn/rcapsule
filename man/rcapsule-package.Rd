@@ -17,14 +17,18 @@ analysis repositories, Quarto manuscripts, R Markdown reports, R packages,
 \item \strong{Compile & lint containers}: \code{\link[=compile_dockerfile]{compile_dockerfile()}},
 \code{\link[=compile_compose]{compile_compose()}}, \code{\link[=compile_apptainer]{compile_apptainer()}}, \code{\link[=lint_container_spec]{lint_container_spec()}},
 \code{\link[=as_apptainer_spec]{as_apptainer_spec()}}
-\item \strong{Cryptographic manifests, SBOM & diffing}: \code{\link[=create_capsule_manifest]{create_capsule_manifest()}},
-\code{\link[=read_capsule_manifest]{read_capsule_manifest()}}, \code{\link[=write_capsule_manifest]{write_capsule_manifest()}}, \code{\link[=sign_manifest]{sign_manifest()}},
+\item \strong{Cryptographic manifests, SBOM, FAIR archive & diffing}:
+\code{\link[=create_capsule_manifest]{create_capsule_manifest()}}, \code{\link[=read_capsule_manifest]{read_capsule_manifest()}},
+\code{\link[=write_capsule_manifest]{write_capsule_manifest()}}, \code{\link[=sign_manifest]{sign_manifest()}},
 \code{\link[=verify_manifest_integrity]{verify_manifest_integrity()}}, \code{\link[=diff_capsules]{diff_capsules()}}, \code{\link[=export_sbom]{export_sbom()}},
-\code{\link[=validate_sbom]{validate_sbom()}}
-\item \strong{Isolated verification, diagnostics & publishing}: \code{\link[=verify_capsule]{verify_capsule()}},
+\code{\link[=validate_sbom]{validate_sbom()}}, \code{\link[=export_zenodo_metadata]{export_zenodo_metadata()}}, \code{\link[=export_rocrate]{export_rocrate()}},
+\code{\link[=validate_rocrate]{validate_rocrate()}}
+\item \strong{Isolated verification, build context, CI & studio}: \code{\link[=verify_capsule]{verify_capsule()}},
 \code{\link[=verify_with_script]{verify_with_script()}}, \code{\link[=compare_artifacts]{compare_artifacts()}},
 \code{\link[=diagnose_reproducibility]{diagnose_reproducibility()}}, \code{\link[=render_certificate]{render_certificate()}},
-\code{\link[=export_capsule_bundle]{export_capsule_bundle()}}, \code{\link[=build_capsule]{build_capsule()}}
+\code{\link[=stage_build_context]{stage_build_context()}}, \code{\link[=use_rcapsule_github_action]{use_rcapsule_github_action()}},
+\code{\link[=export_capsule_bundle]{export_capsule_bundle()}}, \code{\link[=build_capsule]{build_capsule()}}, \code{\link[=rcapsule_app]{rcapsule_app()}},
+\code{\link[=run_rcapsule_app]{run_rcapsule_app()}}
 }
 }
 

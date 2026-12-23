@@ -2,7 +2,6 @@ AST
 Apptainer
 Async
 BOM
-Bundler
 CLI
 CMD
 CSP
@@ -20,7 +19,9 @@ Handoff
 Handoffs
 IRB
 Jupyter
+KPI
 KiB
+LD
 LLM
 LTS
 Linter
@@ -30,6 +31,7 @@ Orchestrators
 PII
 PPI
 PyPI
+RO
 RTMB
 Rmd
 Rprofile
@@ -37,6 +39,7 @@ SBOM
 SBOMs
 SCP
 SHA
+SPDX
 Slurm
 TMB
 TSV
@@ -66,7 +69,6 @@ hardcoded
 hardcoding
 intentioned
 interop
-json
 linter
 linters
 lockfiles
@@ -101,4 +103,3 @@ untrusted
 validators
 verifier
 workdirs
-yml

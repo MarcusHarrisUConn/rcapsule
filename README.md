@@ -25,8 +25,8 @@
 | :--- | :--- | :--- |
 | **1. Project & Toolchain Scanner** | `scan_project()`, `sysreqs_db()`, `resolve_sysreqs()` | Parses R scripts (`library`, `pacman::p_load`, `xfun::pkg_attach`, `box::use`, `::`), Quarto/Rmd chunks, `DESCRIPTION`, `renv.lock` (including non-CRAN remotes), `_targets.R`, `here::here()`, `.Rprofile` hazards, and host architecture to resolve OS `apt` libraries and toolchains (`C++`, `CmdStan`, `TMB`/`RTMB`, `JAGS`, `Rust`, `Java`, `Python`, `Quarto`, `LaTeX`). |
 | **2. Multi-Target Container Compiler, HPC Handoff & Linter** | `compile_dockerfile()`, `compile_compose()`, `compile_apptainer()`, `as_apptainer_spec()`, `lint_container_spec()` | Emits pinned, layer-cached multi-stage Dockerfiles (`platform`, Posit PPM binaries), hardened Shiny + worker + proxy Compose stacks, HPC Apptainer `.def` recipes, and plain-list Apptainer descriptors for HPC orchestrators; statically audits specs for `:latest` tags, `curl\|sh`, root execution, `network_mode: host`, `docker.sock` mounts, and baked secrets. |
-| **3. Cryptographic Provenance, CycloneDX 1.5 SBOM & Diffing** | `create_capsule_manifest()`, `sign_manifest()`, `verify_manifest_integrity()`, `diff_capsules()`, `export_sbom()`, `validate_sbom()` | Generates canonical UTF-8 `capsule.json` (schema v1.0.0) with Git state, environment digest, RNG kind/seed, `SHA-256` hashes, and constant-time `HMAC-SHA256` verification; exports/validates CycloneDX 1.5 SBOMs (`pkg:cran`, `pkg:github`, `pkg:bioconductor`, `pkg:deb`, `pkg:pypi`, toolchains); diffs runs across machines (`Laptop` vs. `HPC`). |
-| **4. Isolated Auditor, Diagnostics, Certificates & Bundler** | `verify_capsule()`, `verify_with_script()`, `compare_artifacts()`, `diagnose_reproducibility()`, `render_certificate()`, `export_capsule_bundle()`, `build_capsule()` | Re-runs pipelines and external `.R` audit scripts in an isolated local sandbox (scrubbing ambient host credentials and detecting extra artifacts) or Docker container, compares CSV/TSV/JSON/RDS outputs with exact and `atol`/`rtol` comparators, classifies drift root causes with ranked remediations, renders CSP-hardened HTML5/Markdown certificates, and packages journal-ready ZIP supplements. |
+| **3. Cryptographic Provenance, SBOM, FAIR Archive & Diffing** | `create_capsule_manifest()`, `sign_manifest()`, `verify_manifest_integrity()`, `diff_capsules()`, `export_sbom()`, `validate_sbom()`, `export_zenodo_metadata()`, `export_rocrate()`, `validate_rocrate()` | Generates canonical UTF-8 `capsule.json` (schema v1.0.0) with Git state, environment digest, RNG kind/seed, `SHA-256` hashes, and constant-time `HMAC-SHA256` verification; exports and validates CycloneDX 1.5 SBOMs, W3C RO-Crate 1.1 research objects, and `.zenodo.json` deposit descriptors; diffs runs across machines (`Laptop` vs. `HPC`). |
+| **4. Isolated Auditor, Build Contexts, CI & Interactive Studio** | `verify_capsule()`, `verify_with_script()`, `compare_artifacts()`, `diagnose_reproducibility()`, `render_certificate()`, `stage_build_context()`, `use_rcapsule_github_action()`, `export_capsule_bundle()`, `build_capsule()`, `rcapsule_app()`, `run_rcapsule_app()` | Re-runs pipelines and external `.R` audit scripts in an isolated sandbox (scrubbing ambient host credentials) or Docker container, compares CSV/TSV/JSON/RDS outputs with exact and `atol`/`rtol` comparators, stages secret-scrubbed container build contexts, writes GitHub Actions verification workflows, renders CSP-hardened HTML5/Markdown certificates, packages journal-ready ZIP supplements, and provides an interactive `bslib`/Shiny Capsule Studio. |
 
 ## Installation
 
@@ -68,7 +68,13 @@ validate_sbom(sbom)
 # 4. Diagnose any verification failure or cross-machine drift
 diagnose_reproducibility(bundle$verification)
 
-# 5. Export a zip-slip-safe journal peer-review supplement bundle
+# 5. Export FAIR archival metadata (.zenodo.json, W3C RO-Crate 1.1) and GitHub Actions CI
+export_zenodo_metadata("path/to/project", manifest = bundle$manifest, output = ".zenodo.json")
+roc <- export_rocrate("path/to/project", manifest = bundle$manifest, sbom = sbom, verification = bundle$verification)
+validate_rocrate(roc)
+use_rcapsule_github_action("path/to/project")
+
+# 6. Export a zip-slip-safe journal peer-review supplement bundle
 export_capsule_bundle(
   path         = "path/to/project",
   output       = "journal_supplement.zip",
@@ -76,6 +82,9 @@ export_capsule_bundle(
   verification = bundle$verification,
   platform     = "linux/amd64"
 )
+
+# 7. Launch the interactive bslib/Shiny Reproducibility Capsule Studio
+run_rcapsule_app()
 ```
 
 ## Vignettes & Guides
